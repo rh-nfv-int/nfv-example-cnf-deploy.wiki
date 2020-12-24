@@ -20,13 +20,8 @@ OpenShift 4 Cluster should be deployed with additional operators:
 The operators required to deploy and manage the applications are created as a custom catalog index image via the operator framework tools so that a subscription can be created for the required operators to be installed in a cluster. The role `example-cnf-catalog` deploys the catalog in a given cluster. 
 
 ### Default Deployment Steps (CNF App + LB + Packet Gen)
-Following parameters should be configured which are specific to a cluster
 
 
-### Deploy without LB (CNF App + Packet Gen)
+---
 
-
-### Deploy only CNF App
-
-
-### Deploy only Packet Gen (Trex)
+Alternative options are available to deploy parts of the example cnf applications and operators, refer to [alternate deployments](https://github.com/rh-nfv-int/nfv-example-cnf-deploy/wiki/Alternate-Deployments) page for details
