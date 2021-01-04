@@ -13,15 +13,49 @@ The container images for applications and the operators are available in quay re
 ## Prerequisites
 OpenShift 4 Cluster (minimum 2 worker nodes) should be deployed with:
 
-* SR-IOV operator should be deployed and necessary resources for `SriovNetworkNodePolicy` and `SriovNetwork` should be created with target namespace (default namespace used is `example-cnf`).
+* SR-IOV operator should be deployed and necessary resources for `SriovNetworkNodePolicy` and `SriovNetwork` should be created with target namespace (default namespace used is `example-cnf`). The network device type in the `SriovNetowkrNodePolicy` should be `vfio-pci` for the interface used by example cnf applications.
 
 * Performance Addon operator should be deployed and a `PerformanceProfile` should be created.
 
 ## Deploying _Example CNF_ Application
 
-The operators required to deploy and manage the applications are created as a custom catalog index image via the operator framework tools so that a subscription can be created for the required operators to be installed in a cluster. The role `example-cnf-catalog` deploys the catalog in a given cluster. 
-
 ### Default Deployment Steps (CNF App + LB + Packet Gen)
+
+![Deployment Model](https://github.com/rh-nfv-int/nfv-example-cnf-deploy/blob/master/images/pkt_lb_cnf_deployment_model.png)
+
+#### Parameters specific to cluster
+
+In the above deployment model, two additional SR-IOV VF interfaces are attached to the PODs (which are already bound to `vfio-pci` drivers, by the `sriov-network-operator`. The `SriovNetwork` names to be used for each type of application has to be provided as input to the deployment.
+
+Two different modes of attaching interfaces are supported:
+
+##### Attach VF interfaces from different PFs
+In this model, VFs are attached from different SR-IOV devices which can have specific vlan to isolate traffic. `cnf_app_networks` provides the list o networks to be attached to CNF application and Load Balancer. `packet_generator_networks` provides the list of networks to be attached to packet generator and Load Balancer. Load balancer will have four interfaces attached to it.
+
+```
+---
+cnf_app_networks:
+  - name: intel-numa0-net1
+    count: 1
+  - name: intel-numa0-net2
+    count: 1
+packet_generator_networks:
+  - name: intel-numa0-net3
+    count: 1
+  - name: intel-numa0-net4
+    count: 1
+```
+##### Attach VF interfaces from same PFs
+In scenarios, where the adequate interfaces are not available or limited by the lab configuration, it is possible to attach two VFs from the same SR-IOV device and network by just increasing the count, like below:
+```
+---
+cnf_app_networks:
+  - name: intel-numa0-net1
+    count: 2
+packet_generator_networks:
+  - name: intel-numa0-net2
+    count: 2
+```
 
 #### Deploy the Catalog
 
@@ -35,7 +69,7 @@ The steps to deploy the required operators and applications are part of the `exa
 
 Use the below command to run both `example-cnf-catalog` and `example-cnf-app` roles by sourcing the images from quay registry:
 ```
-ansible-playbook create.yaml -e @quay-repo-v2.yaml
+ansible-playbook create.yaml -e @quay-repo-v2.yaml -e @cluster-specific-params.yaml
 ```
 
 
