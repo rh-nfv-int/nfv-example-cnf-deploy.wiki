@@ -1,4 +1,4 @@
-## What is _Example CNF_ Deployment?
+## What is _Example CNF_?
 
 Example CNF is a methodology to deploy a set of applications to validate an OpenShift cluster for CNF readiness. It can be used to validate the life-cycle scenarios of the cluster. It can be used to measure throughput and latency (future goal). It exposes stats to the cluster as Events that can be integrated with CI/CD to qualify a release and a deployment. It consists of 3 applications and their corresponding operators to deploy and manage the applications. The operators act as a reference implementation for creating an operator to a CNF application.
 
