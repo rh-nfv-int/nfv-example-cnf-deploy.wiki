@@ -25,7 +25,7 @@ OpenShift 4 Cluster (minimum 2 worker nodes) should be deployed with:
 
 #### Parameters specific to cluster
 
-In the above deployment model, two additional SR-IOV VF interfaces are attached to the PODs (which are already bound to `vfio-pci` drivers, by the `sriov-network-operator`. The `SriovNetwork` names to be used for each type of application has to be provided as input to the deployment.
+In the above deployment model, two additional SR-IOV VF interfaces are attached to the PODs (which are already bound to `vfio-pci` driver). The `SriovNetwork` names to be used for each type of application has to be provided as input to the deployment.
 
 Two different modes of attaching interfaces are supported:
 
