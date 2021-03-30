@@ -16,4 +16,84 @@ The deployment scripts support deploying the example cnf application with only C
 
 ## Deploy only Packet Gen (Trex)
 
-TBD
+Deploying only TRex is not implemented via the ansible roles yet, but it can be achieved if required. TRex server and application can be deployed manually with below steps:
+1. Deploy the catalog using the role `example-cnf-catalog`
+2. Create TRex operator subscription
+```
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: example-cnf
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: example-cnf-operator-group
+  namespace: example-cnf
+spec:
+  targetNamespaces:
+  - example-cnf
+---
+apiVersion: operators.coreos.com/v1alpha1      
+kind: Subscription    
+metadata:                              
+  name: trex-operator-subscription
+  namespace: example-cnf
+spec:
+  channel: alpha
+  name: trex-operator
+  source: nfv-example-cnf-catalog
+  sourceNamespace: openshift-marketplace
+```
+3. Create TRex server Custom Resource
+```
+apiVersion: examplecnf.openshift.io/v1
+kind: TRexConfig
+metadata:
+  name: trexconfig
+  namespace: example-cnf
+spec:
+  cpu: 6
+  enableLb: true
+  imagePullPolicy: Always
+  lbMacs:
+  - 40:04:0f:f1:89:01
+  - 40:04:0f:f1:89:02
+  networks:
+  - count: 2
+    mac:
+    - 20:04:0f:f1:89:01
+    - 20:04:0f:f1:89:02
+    name: intel-numa0-net2
+  org: krsacme
+  registry: quay.io
+  version: v0.2.1
+```
+Above CR deploys with load balancer, if LB is not required, then remove `enableLb` and `lbMacs` from the CR. TRex will start listening for the MAC address CR `testpmdmacs` which has to be created when the application is ready.
+NOTE: It is possible to automate the mac creation using mac-fetch application, but it will create `cnfappmacs` CR. TRex script requires adjustments to listen to `cnfappmacs` CR (LB is modified to use only `cnfappmacs`). 
+ 
+4. Create TRex app Custom Resource
+```
+apiVersion: examplecnf.openshift.io/v1
+kind: TRexApp
+metadata:
+  name: trex-app2
+  namespace: example-cnf
+spec:
+  duration: -1
+  enableLb: true
+  imagePullPolicy: Always
+  lbMacs:
+  - 40:04:0f:f1:89:01
+  - 40:04:0f:f1:89:02
+  org: krsacme
+  packetRate: 10kpps
+  packetSize: 64
+  registry: quay.io
+  trexApp: false
+  trexProfileConfigMap: null
+  trexProfileName: null
+  version: v0.2.1
+```
+Above CR deploys with load balancer, if LB is not required, then remove `enableLb` and `lbMacs` from the CR. TRex will start listening for the MAC address CR `testpmdmacs` which has to be created when the application is ready.
+NOTE: It is possible to automate the mac creation using mac-fetch application, but it will create `cnfappmacs` CR. TRex script requires adjustments to listen to `cnfappmacs` CR (LB is modified to use only `cnfappmacs`). 
