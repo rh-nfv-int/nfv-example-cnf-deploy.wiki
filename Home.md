@@ -63,7 +63,7 @@ Applications are deployed via the operators by creating the respective CRs. The 
 
 #### Deploy the Operator and Applications
 
-Applications PODs are deployed with `podAntiAffinity`, so that Packet Generator and Load Balancer are in different worker nodes. And also Load Balancer and CNF applications are in different worker nodes. In order to deploy the example cnf applications, a minimum of two worker nodes is required. 
+Applications PODs are deployed with `podAntiAffinity`, so that CNF application is deployed in a separate node from Packet Generator and Load Balancer. In order to deploy the example cnf applications, a minimum of two Baremetal worker nodes are required. 
 
 The steps to deploy the required operators and applications are part of the `example-cnf-app` role. It will first deploy the required operators and then create the custom resources for those operators. The operators will in-turn deploy the applications.
 
