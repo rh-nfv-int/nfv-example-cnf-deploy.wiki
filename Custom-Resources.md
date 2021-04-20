@@ -3,6 +3,7 @@ This page describes the custom resources used in the example-cnf framework to de
 ## CNF Application
 
 Operator Name: `testpmd-operator`
+
 Operator Image: `quay.io/rh-nfv-int/testpmd-operator:v0.2.3`
 Application CR: `TestPMD`
 Application Image: `registry.redhat.io/openshift4/dpdk-base-rhel8:v4.6`
