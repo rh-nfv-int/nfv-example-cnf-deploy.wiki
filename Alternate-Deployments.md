@@ -9,7 +9,7 @@ The deployment scripts support deploying the example cnf application with only P
 
 ## Deploy without TRexApp
 
-The deployment srcripts support deploying the example cnf application without TRexApp, which starts the packet generation with the TRex server. It can be controlled with flag `enable_trex_app` (default is `true`). By disabling the TRexApp CR creation in the deploy scripts, it can be controlled by a test framework like ginkgo to create CR and mark the tests success or fail. It can include multiple scenarios with each test case.
+The deployment srcripts support deploying the example cnf application without TRexApp, which starts the packet generation with the TRex server. It can be controlled with flag `enable_trex_app` (default is `true`). It is avaialble from `v0.2-5` version of deploy scripts. By disabling the TRexApp CR creation in the deploy scripts, it can be controlled by a test framework like ginkgo to create CR and mark the tests success or fail. It can include multiple scenarios with each test case.
 
 
 ## Deploy only CNF App
