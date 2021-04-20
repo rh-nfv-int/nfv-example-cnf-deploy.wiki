@@ -10,7 +10,8 @@ Application CR: `TestPMD`
 
 Application Image: `registry.redhat.io/openshift4/dpdk-base-rhel8:v4.6`
 
-        NOTE: Example CNF Red Hat certification is in progress, once completed, this image will be changed to the RH catalog image
+        NOTE: Example CNF Red Hat certification is in progress, once completed,
+        this image will be changed to the RH catalog image
 
 
 ## Load Balancer Application
